@@ -12,7 +12,6 @@ const navLinks = [
     { name: "Home", href: "#home", isLink: false },
     { name: "About", href: "#about", isLink: false },
     { name: "Services", href: "#services", isLink: false }, 
-    { name: "Projects", href: "#projects", isLink: false },
     { name: "Testimonials", href: "#testimonials", isLink: false },
     { name: "Contact", href: "#contact", isLink: false },
 ];
@@ -332,12 +331,12 @@ const HeroSection = () => {
 
                         {/* Secondary CTA: View Portfolio (Projects Section) - Linked to #projects */}
                         <a
-                            href="#projects" 
+                            href="#services" 
                             className="group flex items-center justify-center space-x-2 px-8 py-4 border-2 border-cyan-600 text-lg font-bold rounded-lg text-cyan-400 hover:text-white hover:bg-cyan-600 transition duration-300 ease-in-out transform hover:scale-105"
                             style={{ animation: 'staggerFadeIn 1s ease-out 0.7s forwards', opacity: 0 }} // Staggered animation
                         >
                             <LayoutDashboard className="w-5 h-5 transition-transform group-hover:rotate-6" />
-                            <span>View Portfolio</span>
+                            <span>View Services</span>
                         </a>
                     </div>
                 </div>

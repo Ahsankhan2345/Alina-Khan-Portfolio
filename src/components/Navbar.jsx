@@ -18,7 +18,6 @@ const navLinks = [
     { name: "Home", href: "#home", isLink: false },
     { name: "About", href: "#about", isLink: false },
     { name: "Services", href: "#services", isLink: false }, // Added from your previous code
-    { name: "Projects", href: "#projects", isLink: false },
     { name: "Testimonials", href: "#testimonials", isLink: false },
     // { name: "Pricing", href: "#pricing", isLink: false }, // Added from your previous code
     { name: "Contact", href: "#contact", isLink: false },
