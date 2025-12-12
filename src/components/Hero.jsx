@@ -105,10 +105,10 @@ function Navbar() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center h-20">
                     
-                    {/* Logo / Brand Name */}
+                    {/* Logo / Brand Name - Updated with Alina's Name */}
                     <div className="flex-shrink-0">
                         <a href="#home" className="text-3xl font-extrabold tracking-tight">
-                            Shehreyar <span className={ACCENT_CYAN.replace('text-', 'text-')}>AI</span>
+                            Alina <span className={ACCENT_CYAN.replace('text-', 'text-')}>Khan</span>
                         </a>
                     </div>
 
@@ -119,19 +119,19 @@ function Navbar() {
                         ))}
                     </div>
 
-                    {/* CTA Button (Resume Download/Contact) */}
+                    {/* CTA Button (Resume Download/Contact) - Updated to a generic 'Download Resume' */}
                     <div className="hidden lg:block">
                         <motion.a
-                            href="shehreyar_cv.pdf" 
+                            href="alina_khan_resume.pdf" // Placeholder for Alina's resume file name
                             target="_blank"
                             rel="noopener noreferrer"
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
                             className={`flex items-center space-x-2 px-5 py-2 rounded-full font-semibold text-lg transition duration-300 
-                                         bg-cyan-600 text-gray-900 shadow-lg hover:bg-cyan-500 hover:shadow-cyan-400/50`}
+                                             bg-cyan-600 text-gray-900 shadow-lg hover:bg-cyan-500 hover:shadow-cyan-400/50`}
                         >
                             <Download className="w-5 h-5" />
-                            <span>Download CV</span>
+                            <span>Download Resume</span>
                         </motion.a>
                     </div>
 
@@ -166,14 +166,14 @@ function Navbar() {
                     ))}
                     {/* Mobile CTA */}
                     <a
-                        href="shehreyar_cv.pdf"
+                        href="alina_khan_resume.pdf" // Placeholder for Alina's resume file name
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => setIsMenuOpen(false)}
                         className={`block text-center mt-4 px-5 py-2 rounded-full font-semibold text-lg transition duration-300 
-                                     bg-cyan-600 text-gray-900 hover:bg-cyan-500`}
+                                    bg-cyan-600 text-gray-900 hover:bg-cyan-500`}
                     >
-                        Download CV
+                        Download Resume
                     </a>
                 </motion.div>
             )}
@@ -182,16 +182,15 @@ function Navbar() {
 }
 
 
-// === Hero Section Configuration ===
-// CHANGED: Using local image path from the public directory
-const PROFILE_IMAGE_URL = "/profile.png"; 
-const PROFILE_NAME = "Shehreyar Nawaz";
+// === Hero Section Configuration - UPDATED with Alina Khan's info ===
+const PROFILE_IMAGE_URL = "/Alina.png"; // Placeholder for Alina's profile image
+const PROFILE_NAME = "Alina Khan";
 const TYPING_HEADLINES = [
-    "Scalable AI Solutions",
-    "Deep Learning Models",
-    "Modern Frontend Experiences"
+    "Quality Assurance",
+    "Front-End Development",
+    "Functional Digital Solutions"
 ];
-const STATIC_TEXT = "Building";
+const STATIC_TEXT = "Delivering";
 
 // Hero Section Component
 const HeroSection = () => {
@@ -302,22 +301,22 @@ const HeroSection = () => {
                         Hi, I’m <span className="text-cyan-400">{PROFILE_NAME}</span>
                     </h1>
 
-                    {/* User's Detailed Subheading */}
+                    {/* User's Detailed Subheading - UPDATED with Objective from Resume */}
                     <p 
                         className="text-xl text-gray-400 max-w-3xl mx-auto lg:mx-0"
                         style={{ animation: 'staggerFadeIn 1s ease-out 0.4s forwards', opacity: 0 }} // Staggered animation
                     >
-                        AI Engineer exploring Machine Learning, Deep Learning & NLP — also building modern frontend experiences.
+                        Future-focused software professional with expertise in development, testing, and design. Skilled at delivering functional and visually engaging digital solutions.
                     </p>
                     
-                    {/* Value Proposition (Animated) */}
+                    {/* Value Proposition (Animated) - Using new TYPING_HEADLINES */}
                     <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-200 min-h-[50px] sm:min-h-[70px] pt-4">
                         {STATIC_TEXT} <span className="text-teal-400">{typedText}</span>
                         {/* Typing Cursor Animation */}
                         <span className={`inline-block w-1 h-8 sm:h-10 bg-teal-400 ml-1 align-bottom ${isDeleting ? 'opacity-50' : 'animate-blink'}`}></span>
                     </h2>
 
-                    {/* CTA Buttons - Enhanced Hover for Primary and Staggered Load */}
+                    {/* CTA Buttons - Using default CTA, but updated secondary text */}
                     <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 pt-8 justify-center lg:justify-start">
                         {/* Primary CTA: Hire Me (Contact) */}
                         <a
@@ -326,17 +325,17 @@ const HeroSection = () => {
                             style={{ animation: 'staggerFadeIn 1s ease-out 0.6s forwards', opacity: 0 }} // Staggered animation
                         >
                             <MessageSquare className="w-5 h-5 transition-transform group-hover:animate-wiggle" />
-                            <span>Hire Me</span>
+                            <span>Contact Me</span>
                         </a>
 
-                        {/* Secondary CTA: View Portfolio (Projects Section) - Linked to #projects */}
+                        {/* Secondary CTA: View Skills */}
                         <a
-                            href="#services" 
+                            href="#skills" // Assuming there will be a #skills section
                             className="group flex items-center justify-center space-x-2 px-8 py-4 border-2 border-cyan-600 text-lg font-bold rounded-lg text-cyan-400 hover:text-white hover:bg-cyan-600 transition duration-300 ease-in-out transform hover:scale-105"
                             style={{ animation: 'staggerFadeIn 1s ease-out 0.7s forwards', opacity: 0 }} // Staggered animation
                         >
                             <LayoutDashboard className="w-5 h-5 transition-transform group-hover:rotate-6" />
-                            <span>View Services</span>
+                            <span>View Skills</span>
                         </a>
                     </div>
                 </div>

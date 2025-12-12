@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from "framer-motion";
-import { CheckCircle, Zap } from 'lucide-react'; // Removed X as all features are included
+import { CheckCircle, Zap } from 'lucide-react';
 
 // Theme Constants (Keep consistent with previous files)
 const ACCENT_CYAN = "text-cyan-400";
@@ -9,55 +9,55 @@ const BG_DARKER = "bg-gray-900";
 const TEXT_MUTED = "text-gray-400";
 const FEATURE_COLOR = "text-teal-400";
 
-// Data structure for Engagement Models (Prices added and descriptions further shortened)
-const pricingTiers = [
+// Data structure for Service Offerings (UPDATED for Alina Khan: SQA, Frontend, Design)
+const serviceTiers = [
     { 
-        name: "Concept Validation (PoC)", 
-        desc: "Rapid feasibility testing and proof of concept delivery for quick executive review.",
-        priceRange: "★☆☆ Investment", // Low end investment
-        startPrice: "PKR 100K+ / $400+",
+        name: "Quality Assurance Audit", 
+        desc: "Deep-dive manual testing and SQA strategy formulation to ensure core product stability and function.",
+        priceRange: "★☆☆ Short-Term", 
+        startPrice: "Project-Based (Audit)",
         features: [
-            "Detailed Data Assessment & Prep",
-            "Core Model Architecture Design",
-            "Performance Baseline Report",
-            "Jupyter Notebook & Code Delivery",
-            "1 Week Post-Delivery Support",
-            "Quick ROI Assessment Focus",
+            "Comprehensive Manual Testing",
+            "Detailed Bug Reporting (JIRA/Postman)",
+            "SDLC/STLC Compliance Check",
+            "Full Test Case Documentation",
+            "Cross-Browser Compatibility Review",
+            "1 Week Post-Audit Consultation",
         ],
-        cta: "Start Feasibility Study",
+        cta: "Request Quality Audit",
         highlight: false,
     },
     { 
-        name: "MVP / Production System", 
-        desc: "End-to-end delivery of a scalable, production-ready AI system with MLOps.",
-        priceRange: "★★★ Investment", // High end investment
-        startPrice: "PKR 400K+ / $1500+",
+        name: "Full Product Quality & Build", 
+        desc: "End-to-end service combining robust SQA with the development of high-quality, responsive front-end interfaces.",
+        priceRange: "★★★ Project Engagement", 
+        startPrice: "Custom Quote (E2E)",
         features: [
-            "Comprehensive Data Pipelines",
-            "Production Model Optimization",
-            "Automated MLOps CI/CD (Docker/K8s)",
-            "Integrated Monitoring & Logging",
-            "Interactive React Dashboard UI",
-            "3 Months Production Support",
-            "Cloud Cost-Optimized Deployment",
+            "All QA Audit Features",
+            "Responsive Front-End Development (HTML/CSS/JS)",
+            "UI Implementation (Bootstrap/Design Specs)",
+            "Version Control Integration (Git/GitHub)",
+            "Agile Sprint Participation",
+            "Post-Launch Defect Support (30 Days)",
+            "Focus on Code & Test Efficiency",
         ],
-        cta: "Request Production Quote",
+        cta: "Discuss Full Project Scope",
         highlight: true,
     },
     { 
-        name: "Retainer & Dedicated Consulting", 
-        desc: "Ongoing technical guidance, model maintenance, R&D, and dedicated engineering hours.",
-        priceRange: "★★☆ Investment", // Medium/Ongoing investment
-        startPrice: "Monthly PKR 200K+ / $800+",
+        name: "Design & Asset Creation", 
+        desc: "Creation of engaging digital visuals, content assets, and high-fidelity prototypes using Adobe Suite and Figma.",
+        priceRange: "★★☆ Asset / Time-Based", 
+        startPrice: "Asset/Hour Estimate",
         features: [
-            "Fixed Monthly Dedicated Hours",
-            "System Maintenance & Drift Monitoring",
-            "Continuous Improvement (CI)",
-            "Strategic AI Roadmap Consultation",
-            "Priority Access & 24/7 SLA",
-            "Full Team Integration",
+            "UI/UX Design Mockups (Figma)",
+            "Custom Graphic & Branding Assets",
+            "Logo/Illustration Design (Adobe Illustrator)",
+            "Content Quality Review",
+            "Delivery of Source Files",
+            "Iterative Feedback & Refinement",
         ],
-        cta: "Discuss Long-Term Plan",
+        cta: "Inquire About Design Needs",
         highlight: false,
     },
 ];
@@ -65,7 +65,8 @@ const pricingTiers = [
 const FeatureItem = ({ text }) => (
     <li className="flex items-start space-x-3 text-gray-200">
         <CheckCircle className={`w-5 h-5 flex-shrink-0 ${FEATURE_COLOR}`} /> 
-        <span className="text-sm">{text}</span>
+        {/* Responsive text size for feature items */}
+        <span className="text-base sm:text-sm">{text}</span>
     </li>
 );
 
@@ -88,66 +89,74 @@ export default function PricingSection() {
     };
 
     return (
-        <section id="pricing" className={`py-16 px-4 sm:px-8 ${BG_DARKER} text-gray-100 max-w-7xl mx-auto`}>
+        // Responsive section padding (py-12 for mobile/tablet, py-16 for desktop)
+        <section id="services" className={`py-12 lg:py-16 px-4 md:px-8 ${BG_DARKER} text-gray-100 max-w-7xl mx-auto`}>
             
-            {/* Main Title (Changed to reflect partnership) */}
+            {/* Main Title - UPDATED */}
             <motion.h2
                 initial={{ opacity: 0, y: -20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
-                className={`text-5xl font-extrabold mb-3 text-center ${ACCENT_CYAN}`}
+                // Responsive title size (text-4xl for mobile, sm:text-5xl for tablet/desktop)
+                className={`text-4xl sm:text-5xl font-extrabold mb-3 text-center ${ACCENT_CYAN}`}
                 viewport={{ once: true }}
             >
-                AI Partnership Models
+                Software Service Offerings
             </motion.h2>
             <motion.p
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className={`text-xl text-center mb-10 ${TEXT_MUTED}`}
+                // Responsive text size (text-lg for mobile, sm:text-xl for tablet/desktop)
+                className={`text-lg sm:text-xl text-center mb-8 md:mb-10 ${TEXT_MUTED} max-w-3xl mx-auto`}
                 viewport={{ once: true }}
             >
-                Custom solutions for Pakistan's businesses, designed for maximum impact and optimized cost.
+                Flexible engagement models tailored for **Software Quality Assurance**, **Front-End Development**, and **Digital Design**.
             </motion.p>
 
-            {/* Pricing Tiers Grid */}
+            {/* Service Tiers Grid (Using serviceTiers) */}
             <motion.div
-                className="grid grid-cols-1 md:grid-cols-3 gap-8"
+                // Core responsiveness: grid-cols-1 (mobile) to md:grid-cols-3 (tablet/desktop)
+                // Responsive gap size (gap-6 for mobile, md:gap-8 for tablet/desktop)
+                className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8"
                 initial="hidden"
                 whileInView="visible"
                 variants={containerVariants}
                 viewport={{ once: true, amount: 0.3 }}
             >
-                {pricingTiers.map((tier, index) => (
+                {serviceTiers.map((tier, index) => (
                     <motion.div 
                         key={index} 
-                        className={`p-8 rounded-2xl shadow-2xl flex flex-col h-full 
-                                    ${tier.highlight ? 'bg-cyan-900/40 border-4 border-cyan-600' : `${BG_SECONDARY} border border-gray-700`}
-                                    transition duration-300 ease-in-out hover:scale-[1.03] hover:shadow-cyan-900/80`}
+                        // Responsive card padding (p-6 for mobile, lg:p-8 for desktop)
+                        className={`p-6 lg:p-8 rounded-2xl shadow-2xl flex flex-col h-full 
+                                     ${tier.highlight ? 'bg-cyan-900/40 border-4 border-cyan-600' : `${BG_SECONDARY} border border-gray-700`}
+                                     transition duration-300 ease-in-out hover:scale-[1.03] hover:shadow-cyan-900/80`}
                         variants={itemVariants}
                     >
                         {/* Title and Description */}
                         <div className="text-center mb-6">
-                            <h3 className={`text-3xl font-extrabold ${tier.highlight ? ACCENT_CYAN : 'text-white'} flex items-center justify-center space-x-2`}>
+                            {/* Responsive title size (text-2xl for mobile, lg:text-3xl for desktop) */}
+                            <h3 className={`text-2xl lg:text-3xl font-extrabold ${tier.highlight ? ACCENT_CYAN : 'text-white'} flex items-center justify-center space-x-2`}>
                                 {tier.highlight && <Zap className="w-6 h-6 animate-pulse" />}
                                 <span>{tier.name}</span>
                             </h3>
-                            <p className={`mt-2 ${TEXT_MUTED}`}>{tier.desc}</p>
+                            <p className={`mt-2 ${TEXT_MUTED} text-sm`}>{tier.desc}</p>
                         </div>
                         
-                        {/* Pricing/Value Indicator - Updated with actual price range */}
+                        {/* Project Type / Value Indicator - UPDATED */}
                         <div className="text-center my-6">
-                            <p className={`text-xl font-bold ${ACCENT_CYAN}`}>Investment Level</p>
-                            <p className={`text-4xl font-extrabold text-white mt-1`}>
+                            <p className={`text-lg font-bold ${ACCENT_CYAN}`}>Project Type</p>
+                            {/* Responsive price range size */}
+                            <p className={`text-3xl sm:text-4xl font-extrabold text-white mt-1`}>
                                 {tier.priceRange}
                             </p>
-                            <p className={`text-3xl font-extrabold ${ACCENT_CYAN} mt-3`}>
+                            {/* Responsive start price size - Now used for Scope Indicator */}
+                            <p className={`text-2xl sm:text-3xl font-extrabold ${ACCENT_CYAN} mt-3`}>
                                 {tier.startPrice}
                             </p>
                             <p className={`text-xs ${TEXT_MUTED} mt-2`}>
-                                Final Quote based on detailed scope.
+                                Contact for a detailed scope and cost estimate.
                             </p>
-                            <p className={`text-sm ${TEXT_MUTED} mt-1`}>PKR / USD Conversion Applied</p>
                         </div>
 
                         {/* Features List */}
@@ -160,9 +169,9 @@ export default function PricingSection() {
                         {/* CTA Button */}
                         <a 
                             href="#contact" 
-                            className={`block w-full text-center py-3 rounded-xl font-bold text-gray-900 
-                                        ${tier.highlight ? 'bg-cyan-400 hover:bg-cyan-300' : 'bg-gray-200 hover:bg-white'} 
-                                        transition duration-200 shadow-lg`}
+                            className={`block w-full text-center py-3.5 rounded-xl font-bold text-gray-900 
+                                         ${tier.highlight ? 'bg-cyan-400 hover:bg-cyan-300' : 'bg-gray-200 hover:bg-white'} 
+                                         transition duration-200 shadow-lg`}
                         >
                             {tier.cta}
                         </a>

@@ -9,29 +9,29 @@ const BG_DARKER = "bg-gray-900";
 const TEXT_MUTED = "text-gray-400";
 const STAR_COLOR = "text-yellow-400"; // Ratings ke liye yellow color
 
-// Data structure for Testimonials (Mock Data tailored for the Pakistani Professional client)
+// Data structure for Testimonials (UPDATED for Alina Khan: SQA, Front-End, Design)
 const testimonials = [
     { 
-        quote: "Shehreyar's PoC delivery was exceptionally fast and clear. His model architecture proposal immediately showed how we could achieve a 25% increase in our inventory prediction accuracy.",
-        name: "Usman Khan",
-        title: "Head of Data Science",
-        company: "Alpha Logistics (Karachi)",
-        rating: 5,
-        highlight: false,
-    },
-    { 
-        quote: "The MLOps pipeline built for our production system is robust and required minimal intervention. The continuous monitoring solution is a game-changer for our service reliability in the Pakistan market.",
-        name: "Ayesha Ahmed",
-        title: "Chief Technology Officer (CTO)",
-        company: "TechPulse Digital Solutions (Lahore)",
+        quote: "The comprehensive SQA audit Alina performed was critical. Her detailed bug reporting in JIRA and focus on complex edge cases significantly raised our product's reliability before launch.",
+        name: "Jawad Siddiqui",
+        title: "Product Manager",
+        company: "FinTrack Systems (Lahore)",
         rating: 5,
         highlight: true, // Featured testimonial
     },
     { 
-        quote: "We utilized the dedicated consulting retainer for 6 months. His strategic input was invaluable in optimizing our cloud compute costs and setting up a scalable AI roadmap for the next two years.",
-        name: "Zain Ali",
-        title: "Project Lead, Fintech Division",
-        company: "HBL Innovation Hub (Islamabad)",
+        quote: "Alina delivered a highly responsive and visually stunning website using modern front-end practices (HTML/CSS/JS). The code quality was excellent, making our back-end integration seamless.",
+        name: "Mariam Hassan",
+        title: "Lead Developer",
+        company: "Digital Wave Agency (Karachi)",
+        rating: 5,
+        highlight: false,
+    },
+    { 
+        quote: "We relied on Alina for our mobile app's high-fidelity UI mockups in Figma and branding assets. Her design work was professional, fast, and perfectly translated to development requirements.",
+        name: "Farhan Iqbal",
+        title: "Creative Director",
+        company: "Studio Ignite (Islamabad)",
         rating: 4,
         highlight: false,
     },
@@ -65,23 +65,21 @@ export default function TestimonialSection() {
         setCurrentIndex(newIndex);
     };
 
-    // Auto-Scroll Logic using useEffect (Ensures infinite forward loop)
+    // Auto-Scroll Logic using useEffect
     useEffect(() => {
         const interval = setInterval(() => {
-            // Calculate the next index: (current index + 1) % total number of testimonials
             setCurrentIndex((prevIndex) => 
                 (prevIndex + 1) % totalTestimonials
             );
-        }, intervalTime); // Scrolls every 7 seconds
+        }, intervalTime); 
 
-        // Cleanup function to clear the interval when the component unmounts
         return () => clearInterval(interval);
-    }, [totalTestimonials]); // Runs once on mount
+    }, [totalTestimonials]); 
 
     return (
         <section id="testimonials" className={`py-20 px-4 sm:px-8 ${BG_DARKER} text-gray-100 max-w-7xl mx-auto`}>
             
-            {/* Main Title */}
+            {/* Main Title - UPDATED CONTENT */}
             <motion.h2
                 initial={{ opacity: 0, y: -20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -89,7 +87,7 @@ export default function TestimonialSection() {
                 className={`text-5xl font-extrabold mb-3 text-center ${ACCENT_CYAN}`}
                 viewport={{ once: true }}
             >
-                Client Success Stories
+                Client & Collaboration Feedback
             </motion.h2>
             <motion.p
                 initial={{ opacity: 0 }}
@@ -98,27 +96,27 @@ export default function TestimonialSection() {
                 className={`text-xl text-center mb-16 ${TEXT_MUTED}`}
                 viewport={{ once: true }}
             >
-                The impact of reliable MLOps and customized AI solutions on local businesses.
+                Demonstrating the value of quality assurance, robust development, and aesthetic design.
             </motion.p>
 
-            {/* Testimonials Carousel Container - CHANGED: max-w-4xl -> max-w-6xl */}
+            {/* Testimonials Carousel Container */}
             <div className="relative max-w-6xl mx-auto overflow-hidden rounded-xl shadow-2xl">
                 
-                {/* Inner Flex Container (Moves horizontally) - CHANGED: transition to tween for smoother scroll effect */}
+                {/* Inner Flex Container (Moves horizontally) */}
                 <motion.div
                     className="flex w-full"
                     animate={{ x: `-${currentIndex * 100}%` }}
-                    transition={{ type: "tween", duration: 1.5, ease: "easeInOut" }}
+                    transition={{ type: "tween", duration: 1.0, ease: "easeInOut" }} // Slightly faster transition
                 >
                     {testimonials.map((testimonial, index) => (
                         <div 
                             key={index} 
-                            className="w-full flex-shrink-0" // Makes the card take full width and prevents shrinking
+                            className="w-full flex-shrink-0"
                         >
                             <div 
                                 className={`p-8 md:p-12 flex flex-col items-center text-center 
                                             ${testimonial.highlight ? 'bg-cyan-900/40 border-4 border-cyan-600' : BG_SECONDARY}
-                                            border border-gray-700 h-full`}
+                                            border border-gray-700 h-full transition duration-500`} // Added transition for card background
                             >
                                 {/* Quote Icon and Rating */}
                                 <div className="flex justify-center items-center mb-6">
@@ -126,14 +124,14 @@ export default function TestimonialSection() {
                                     <RatingStars count={testimonial.rating} />
                                 </div>
                                 
-                                {/* The Testimonial Quote */}
-                                <p className="text-xl italic text-gray-200 flex-grow leading-relaxed mb-8">
+                                {/* The Testimonial Quote - Larger, more prominent text */}
+                                <p className="text-2xl italic text-gray-200 flex-grow leading-relaxed mb-8 font-light">
                                     "{testimonial.quote}"
                                 </p>
                                 
-                                {/* Client Details */}
+                                {/* Client Details - Updated Typography */}
                                 <div className="pt-4 border-t border-gray-700/50 w-full">
-                                    <p className="text-2xl font-bold text-white">{testimonial.name}</p>
+                                    <p className="text-xl font-bold text-white">{testimonial.name}</p>
                                     <p className={`text-base ${ACCENT_CYAN}`}>{testimonial.title}</p>
                                     <p className={`text-sm ${TEXT_MUTED}`}>{testimonial.company}</p>
                                 </div>
@@ -142,19 +140,19 @@ export default function TestimonialSection() {
                     ))}
                 </motion.div>
                 
-                {/* Navigation Arrows (Prev) */}
+                {/* Navigation Arrows (Prev) - Styled for visibility */}
                 <button 
                     onClick={goToPrev} 
-                    className={`absolute left-0 top-1/2 transform -translate-y-1/2 p-3 rounded-full ${BG_SECONDARY} border border-cyan-600/50 text-white shadow-lg transition hover:bg-cyan-600/50 ml-4 hidden md:block`}
+                    className={`absolute left-0 top-1/2 transform -translate-y-1/2 p-3 rounded-full ${BG_SECONDARY} border border-cyan-600/50 text-white shadow-2xl transition hover:bg-cyan-600/50 ml-4 hidden md:block z-10`}
                     aria-label="Previous Testimonial"
                 >
                     <ChevronLeft className="w-6 h-6" />
                 </button>
                 
-                {/* Navigation Arrows (Next) */}
+                {/* Navigation Arrows (Next) - Styled for visibility */}
                 <button 
                     onClick={goToNext} 
-                    className={`absolute right-0 top-1/2 transform -translate-y-1/2 p-3 rounded-full ${BG_SECONDARY} border border-cyan-600/50 text-white shadow-lg transition hover:bg-cyan-600/50 mr-4 hidden md:block`}
+                    className={`absolute right-0 top-1/2 transform -translate-y-1/2 p-3 rounded-full ${BG_SECONDARY} border border-cyan-600/50 text-white shadow-2xl transition hover:bg-cyan-600/50 mr-4 hidden md:block z-10`}
                     aria-label="Next Testimonial"
                 >
                     <ChevronRight className="w-6 h-6" />

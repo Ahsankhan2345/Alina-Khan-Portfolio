@@ -7,23 +7,23 @@ const ACCENT_CYAN = "text-cyan-400";
 const BG_FOOTER = "bg-gray-900"; 
 const TEXT_MUTED = "text-gray-400";
 
-// Details extracted from CV
-const CONTACT_EMAIL = "shehreyarnawaz0@gmail.com";
-// CONFIRMED: LinkedIn URL updated/verified
-const LINKEDIN_URL = "https://www.linkedin.com/in/shehreyar-nawaz-446657360/";
-const GITHUB_URL = "https://github.com/shehreyarnawaz"; // Assuming this is the correct GitHub link
+// Details extracted from Alina Khan's resume and previous components
+const CONTACT_EMAIL = "alinalohd786@gmail.com";
+// NOTE: Using placeholders for social links based on the previous component's structure.
+const LINKEDIN_URL = "https://www.linkedin.com/in/alina-khan-profile-placeholder"; 
+const GITHUB_URL = "https://github.com/alina-khan-placeholder"; 
 
 export default function Footer() {
     const currentYear = new Date().getFullYear();
 
     const linkClasses = `hover:${ACCENT_CYAN} transition duration-200`;
-    const iconClasses = `w-6 h-6 ${ACCENT_CYAN} hover:text-white transition duration-200`;
+    const iconClasses = `w-6 h-6 text-gray-900 bg-cyan-400 p-1 rounded hover:bg-cyan-300 transition duration-200`;
 
     // Navigation links (using hash links for single-page portfolio structure)
     const navLinks = [
         { name: "Home", href: "#home" },
         { name: "About", href: "#about" },
-        { name: "Projects", href: "#projects" },
+        { name: "Services", href: "#services" }, // Updated from Projects to Services/Portfolio Focus
         { name: "Contact", href: "#contact" },
     ];
 
@@ -37,12 +37,12 @@ export default function Footer() {
         >
             <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center md:items-start gap-10">
 
-                {/* --- Section 1: Logo/Name & Primary Contact --- */}
+                {/* --- Section 1: Logo/Name & Primary Contact (UPDATED) --- */}
                 <div className="flex flex-col items-center md:items-start space-y-4 text-center md:text-left">
                     <h4 className="text-2xl font-extrabold text-white">
-                        Shehreyar <span className={ACCENT_CYAN}>Nawaz</span>
+                        Alina <span className={ACCENT_CYAN}>Khan</span>
                     </h4>
-                    <p className={TEXT_MUTED}>AI Engineer | MLOps Specialist</p>
+                    <p className={TEXT_MUTED}>Software Professional | SQA, Design & Dev</p>
 
                     <div className="flex items-center space-x-2 mt-2">
                         <Mail className={`w-5 h-5 ${ACCENT_CYAN}`} />
@@ -66,7 +66,7 @@ export default function Footer() {
                     </ul>
                 </div>
 
-                {/* --- Section 3: Social Media / Professional Links --- */}
+                {/* --- Section 3: Social Media / Professional Links (UPDATED) --- */}
                 <div className="text-center md:text-left">
                     <h5 className="text-lg font-semibold text-white mb-4">Connect</h5>
                     <div className="flex space-x-6 justify-center md:justify-start">
@@ -78,17 +78,17 @@ export default function Footer() {
                         </a>
                     </div>
                     
-                    {/* Optional CTA/Motto */}
+                    {/* Optional CTA/Motto (UPDATED) */}
                     <p className={`text-sm mt-4 max-w-xs ${TEXT_MUTED}`}>
-                        Let's integrate intelligence into your next business solution.
+                        Dedicated to delivering high-quality, functional, and aesthetically pleasing digital solutions.
                     </p>
                 </div>
 
             </div>
 
-            {/* --- Bottom Bar (Copyright) --- */}
+            {/* --- Bottom Bar (Copyright) (UPDATED) --- */}
             <div className={`mt-10 pt-6 border-t border-gray-800/50 text-center text-sm ${TEXT_MUTED}`}>
-                &copy; {currentYear} Shehreyar Nawaz. All rights reserved.
+                &copy; {currentYear} Alina Khan. All rights reserved.
                 <p className="mt-1 text-xs text-gray-600">
                     Designed and Developed for Professional Portfolio.
                 </p>

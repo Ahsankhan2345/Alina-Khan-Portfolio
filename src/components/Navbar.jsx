@@ -12,14 +12,12 @@ const ACCENT_CYAN = "text-cyan-400";
 const BG_NAVBAR = "bg-gray-900/90 backdrop-blur-sm"; // Dark background with subtle blur
 const BG_DARKER = "bg-gray-900";
 
-// Navigation links. 'Home' is often handled by React Router Link if used, but all others are hash links.
+// Navigation links.
 const navLinks = [
-    // { name: "Home", href: "/", isLink: true }, // Use if navigating to a different page/route
     { name: "Home", href: "#home", isLink: false },
     { name: "About", href: "#about", isLink: false },
-    { name: "Services", href: "#services", isLink: false }, // Added from your previous code
+    { name: "Services", href: "#services", isLink: false }, 
     { name: "Testimonials", href: "#testimonials", isLink: false },
-    // { name: "Pricing", href: "#pricing", isLink: false }, // Added from your previous code
     { name: "Contact", href: "#contact", isLink: false },
 ];
 
@@ -52,7 +50,6 @@ export default function Navbar() {
                 const section = document.querySelector(link.href);
                 if (section) {
                     // Set scroll-margin-top equal to the Navbar height (approx h-20 or 5rem)
-                    // This ensures the element is visible below the fixed Navbar when scrolled to.
                     section.style.scrollMarginTop = '5rem'; 
                     observer.observe(section);
                 }
@@ -101,13 +98,6 @@ export default function Navbar() {
             },
         };
 
-        // If you were using React Router Link:
-        /*
-        if (link.isLink) {
-             return <Link to={link.href} {...commonProps}>{link.name}</Link>;
-        }
-        */
-
         return <a {...commonProps}>{link.name}</a>;
     };
 
@@ -122,10 +112,10 @@ export default function Navbar() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center h-20">
                     
-                    {/* Logo / Brand Name (Using Shehreyar AI as established) */}
+                    {/* Logo / Brand Name - UPDATED for Alina Khan */}
                     <div className="flex-shrink-0">
                         <a href="#home" className="text-3xl font-extrabold tracking-tight">
-                            Shehreyar <span className={ACCENT_CYAN.replace('text-', 'text-')}>AI</span>
+                            Alina <span className={ACCENT_CYAN.replace('text-', 'text-')}>Khan</span>
                         </a>
                     </div>
 
@@ -136,20 +126,20 @@ export default function Navbar() {
                         ))}
                     </div>
 
-                    {/* CTA Button (Resume Download/Contact) */}
+                    {/* CTA Button (Resume Download/Contact) - UPDATED text and href */}
                     <div className="hidden lg:block">
                         <motion.a
                             // CV Public Path set here
-                            href="shehreyar_cv.pdf" 
+                            href="alina_khan_resume.pdf" 
                             target="_blank"
                             rel="noopener noreferrer"
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
                             className={`flex items-center space-x-2 px-5 py-2 rounded-full font-semibold text-lg transition duration-300 
-                                        bg-cyan-600 text-gray-900 shadow-lg hover:bg-cyan-500 hover:shadow-cyan-400/50`}
+                                         bg-cyan-600 text-gray-900 shadow-lg hover:bg-cyan-500 hover:shadow-cyan-400/50`}
                         >
                             <Download className="w-5 h-5" />
-                            <span>Download CV</span>
+                            <span>Download Resume</span>
                         </motion.a>
                     </div>
 
@@ -182,17 +172,17 @@ export default function Navbar() {
                     {navLinks.map((link) => (
                         <NavItem key={link.name} link={{...link, className: "block"}} />
                     ))}
-                    {/* Mobile CTA */}
+                    {/* Mobile CTA - UPDATED text and href */}
                     <a
                         // CV Public Path set here
-                        href="shehreyar_cv.pdf"
+                        href="alina_cv.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => setIsMenuOpen(false)}
                         className={`block text-center mt-4 px-5 py-2 rounded-full font-semibold text-lg transition duration-300 
-                                    bg-cyan-600 text-gray-900 hover:bg-cyan-500`}
+                                     bg-cyan-600 text-gray-900 hover:bg-cyan-500`}
                     >
-                        Download CV
+                        Download Resume
                     </a>
                 </motion.div>
             )}

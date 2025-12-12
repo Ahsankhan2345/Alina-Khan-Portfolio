@@ -8,11 +8,13 @@ const BG_SECONDARY = "bg-gray-800";
 const BG_DARKER = "bg-gray-900";
 const TEXT_MUTED = "text-gray-400";
 
-// Details extracted from CV
-const CONTACT_EMAIL = "shehreyarnawaz0@gmail.com";
-const CONTACT_PHONE = "+923180436804 (WhatsApp Preferred)";
+// Details extracted from Alina Khan's resume
+const CONTACT_EMAIL = "alinalohd786@gmail.com";
+const CONTACT_PHONE = "+92 302 6458876 (WhatsApp Preferred)";
 const CONTACT_LOCATION = "Lahore, Punjab | Remote Worldwide";
-const LINKEDIN_URL = "https://www.linkedin.com/in/shehreyar-nawaz-446657360";
+// NOTE: Please replace these placeholder URLs with Alina's actual links.
+const LINKEDIN_URL = "https://www.linkedin.com/in/alina-khan-profile-placeholder";
+const GITHUB_URL = "https://github.com/alina-khan-placeholder";
 
 export default function ContactSection() {
     const [formData, setFormData] = useState({
@@ -60,12 +62,13 @@ export default function ContactSection() {
         });
     };
 
-    const inputClasses = `w-full p-3 rounded-lg ${BG_DARKER} border border-gray-700 text-gray-100 placeholder-gray-500 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition`;
+    // Updated input classes for a cleaner look
+    const inputClasses = `w-full p-3 rounded-lg ${BG_DARKER} border border-gray-700 text-gray-100 placeholder-gray-500 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition shadow-inner`;
 
     return (
         <section id="contact" className={`py-20 px-4 sm:px-8 ${BG_SECONDARY} text-gray-100 max-w-7xl mx-auto`}>
             
-            {/* Main Title: Attractive & Client-Friendly Heading */}
+            {/* Main Title - UPDATED CONTENT */}
             <motion.h2
                 initial={{ opacity: 0, y: -20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -73,7 +76,7 @@ export default function ContactSection() {
                 className={`text-5xl font-extrabold mb-3 text-center ${ACCENT_CYAN}`}
                 viewport={{ once: true }}
             >
-                Ready to Build the Future?
+                Ready for Quality & Design Excellence?
             </motion.h2>
             <motion.p
                 initial={{ opacity: 0 }}
@@ -82,7 +85,7 @@ export default function ContactSection() {
                 className={`text-xl text-center mb-16 ${TEXT_MUTED}`}
                 viewport={{ once: true }}
             >
-                Let's discuss how Data Science and MLOps can transform your business operations.
+                Let's discuss your project needs in Software Quality Assurance, Front-End Development, or Graphic Design.
             </motion.p>
 
             {/* Contact Grid: Form (Left) and Details (Right) */}
@@ -90,7 +93,7 @@ export default function ContactSection() {
                 
                 {/* === Direct Contact Details (Right Column) === */}
                 <motion.div 
-                    className="lg:col-span-1 space-y-8 p-6 rounded-xl bg-gray-900 border border-gray-700 h-full"
+                    className="lg:col-span-1 space-y-8 p-8 rounded-xl bg-gray-900 border border-gray-700 h-full shadow-2xl" // Enhanced box shadow/padding
                     initial={{ opacity: 0, x: -50 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.6, delay: 0.4 }}
@@ -98,7 +101,7 @@ export default function ContactSection() {
                 >
                     <h3 className="text-2xl font-bold text-white border-b border-cyan-400/50 pb-3">Direct Connect</h3>
 
-                    {/* Email */}
+                    {/* Email - UPDATED */}
                     <div className="flex items-start space-x-4">
                         <Mail className={`w-6 h-6 ${ACCENT_CYAN} flex-shrink-0 mt-1`} />
                         <div>
@@ -107,7 +110,7 @@ export default function ContactSection() {
                         </div>
                     </div>
 
-                    {/* Phone/WhatsApp */}
+                    {/* Phone/WhatsApp - UPDATED */}
                     <div className="flex items-start space-x-4">
                         <Phone className={`w-6 h-6 ${ACCENT_CYAN} flex-shrink-0 mt-1`} />
                         <div>
@@ -117,7 +120,7 @@ export default function ContactSection() {
                         </div>
                     </div>
                     
-                    {/* Location & Timezone */}
+                    {/* Location & Timezone - UPDATED */}
                     <div className="flex items-start space-x-4">
                         <MapPin className={`w-6 h-6 ${ACCENT_CYAN} flex-shrink-0 mt-1`} />
                         <div>
@@ -136,14 +139,14 @@ export default function ContactSection() {
                         </div>
                     </div>
 
-                    {/* Social/Code Links */}
+                    {/* Social/Code Links - UPDATED URLs */}
                     <div className="pt-6 border-t border-gray-700/50">
                         <h4 className="text-xl font-semibold mb-3 text-white">Connect Professionally</h4>
                         <div className="flex space-x-4">
-                            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className={`p-2 rounded-full ${ACCENT_CYAN} hover:bg-cyan-500 transition duration-300`} aria-label="LinkedIn Profile">
+                            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className={`p-2 rounded-full bg-cyan-400 hover:bg-cyan-500 transition duration-300`} aria-label="LinkedIn Profile">
                                 <Linkedin className="w-6 h-6 text-gray-900" />
                             </a>
-                            <a href="https://github.com/shehreyarnawaz" target="_blank" rel="noopener noreferrer" className={`p-2 rounded-full ${ACCENT_CYAN} hover:bg-cyan-500 transition duration-300`} aria-label="GitHub Profile">
+                            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className={`p-2 rounded-full bg-cyan-400 hover:bg-cyan-500 transition duration-300`} aria-label="GitHub Profile">
                                 <Github className="w-6 h-6 text-gray-900" />
                             </a>
                         </div>
@@ -159,7 +162,7 @@ export default function ContactSection() {
                     transition={{ duration: 0.6 }}
                     viewport={{ once: true, amount: 0.2 }}
                 >
-                    <form onSubmit={handleSubmit} className="space-y-6">
+                    <form onSubmit={handleSubmit} className="space-y-6 p-6 md:p-8 rounded-xl bg-gray-900/50 border border-gray-700/50"> {/* Added padding and background for form container */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             {/* Full Name */}
                             <input
@@ -193,7 +196,7 @@ export default function ContactSection() {
                                 placeholder="Company/Organization (Optional)"
                                 className={inputClasses}
                             />
-                            {/* Subject/Service */}
+                            {/* Subject/Service - UPDATED OPTIONS */}
                             <select
                                 name="subject"
                                 value={formData.subject}
@@ -202,11 +205,11 @@ export default function ContactSection() {
                                 className={inputClasses}
                             >
                                 <option value="" disabled>Select Service of Interest*</option>
-                                <option value="MLOps Implementation">MLOps Implementation / Productionization</option>
-                                <option value="AI Consulting">AI Strategy & Consulting</option>
-                                <option value="Model Development">Custom Model Development (DL/NLP)</option>
-                                <option value="Web/Frontend">Frontend Development (React)</option>
-                                <option value="General Inquiry">General Inquiry / Partnership</option>
+                                <option value="SQA/Manual Testing">Software Quality Assurance / Manual Testing</option>
+                                <option value="Frontend Development">Front-End Development (HTML, CSS, JS)</option>
+                                <option value="Graphic Design/UI">Graphic Design / UI/UX Assets</option>
+                                <option value="Agile Consultation">Agile Workflow & Process Consultation</option>
+                                <option value="General Inquiry">General Inquiry / Collaboration</option>
                             </select>
                         </div>
 
@@ -238,16 +241,17 @@ export default function ContactSection() {
                             </div>
                         )}
 
-                        {/* Submit Button */}
+                        {/* Submit Button - Updated Styling */}
                         <motion.button
                             type="submit"
-                            whileHover={{ scale: 1.02 }}
-                            whileTap={{ scale: 0.98 }}
+                            whileHover={{ scale: 1.01 }}
+                            whileTap={{ scale: 0.99 }}
                             disabled={isSubmitting}
-                            className={`w-full py-3 rounded-lg text-lg font-semibold transition duration-300 
-                                ${ACCENT_CYAN} bg-gray-900 border border-cyan-600 shadow-xl shadow-cyan-900/40
-                                ${isSubmitting ? 'opacity-60 cursor-not-allowed' : 'hover:bg-cyan-600 hover:text-gray-900'}`
-                            }
+                            className={`w-full py-3 rounded-lg text-lg font-bold transition duration-300 
+                                ${isSubmitting 
+                                    ? 'bg-gray-700 text-gray-400 cursor-not-allowed opacity-75' 
+                                    : 'bg-cyan-400 text-gray-900 shadow-xl shadow-cyan-900/40 hover:bg-cyan-300'}
+                            `}
                         >
                             {isSubmitting ? 'Sending Request...' : 'Send Request'}
                         </motion.button>

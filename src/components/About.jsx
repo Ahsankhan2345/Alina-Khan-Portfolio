@@ -9,16 +9,16 @@ const BG_SECONDARY = "bg-gray-800"; // Used for cards/experience boxes
 const TEXT_MUTED = "text-gray-400";
 
 // Image URL
-const LARGE_VISUAL_IMAGE_URL = " https://plus.unsplash.com/premium_photo-1733317429945-a3688f50430b?q=80&w=2030&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"; // Large futuristic visual used for the top spot
+const LARGE_VISUAL_IMAGE_URL = "https://images.unsplash.com/photo-1763568258535-fa1066506571?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"; // Large futuristic visual used for the top spot
 
-// Data Structure for Core Skills (Integrated from previous version)
+// Data Structure for Core Skills (UPDATED for Alina Khan)
 const coreSkills = [
-  { icon: <Brain className="w-6 h-6" />, name: "Deep Learning / AI", level: "Expert" },
-  { icon: <Terminal className="w-6 h-6" />, name: "Python / Data Science", level: "Expert" },
-  { icon: <Code className="w-6 h-6" />, name: "React / Frontend", level: "Advanced" },
-  { icon: <BarChart2 className="w-6 h-6" />, name: "Data Visualization", level: "Intermediate" },
-  { icon: <TrendingUp className="w-6 h-6" />, name: "MLOps / Deployment", level: "Advanced" },
-  { icon: <Zap className="w-6 h-6" />, name: "Scalable Cloud Solutions", level: "Expert" },
+    { icon: <Zap className="w-6 h-6" />, name: "Software Quality Assurance (SQA)", level: "Proficient" },
+    { icon: <Code className="w-6 h-6" />, name: "Front-End Dev (HTML, CSS, JS, Bootstrap)", level: "Skilled" },
+    { icon: <Terminal className="w-6 h-6" />, name: "Testing Tools (Selenium, JIRA, Postman)", level: "Expert" },
+    { icon: <BarChart2 className="w-6 h-6" />, name: "Graphic Design (Figma, Adobe Suite)", level: "Advanced" },
+    { icon: <TrendingUp className="w-6 h-6" />, name: "Agile & Version Control (Git/GitHub)", level: "Advanced" },
+    { icon: <Brain className="w-6 h-6" />, name: "Basic Backend (SQL, Python)", level: "Intermediate" },
 ];
 
 export default function AboutSection() {
@@ -56,7 +56,7 @@ export default function AboutSection() {
             {/* Content Grid: Summary (Left) and Skills (Right) */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 mb-16">
                 
-                {/* === Professional Summary & Approach (Left 2/3) === */}
+                {/* === Professional Summary & Approach (Left 2/3) - UPDATED TEXT === */}
                 <motion.div 
                     className="lg:col-span-2 space-y-6"
                     initial="hidden"
@@ -68,25 +68,25 @@ export default function AboutSection() {
                         className="text-3xl font-bold text-gray-200"
                         variants={itemVariants}
                     >
-                        Merging <span className={ACCENT_CYAN}>Intelligence</span> with <span className="text-teal-400">Experience</span>
+                        Merging <span className={ACCENT_CYAN}>Quality</span> with <span className="text-teal-400">Execution</span>
                     </motion.h3>
 
                     {/* Professional Summary (Detailed Content) */}
                     <motion.p className={`text-lg ${TEXT_MUTED} leading-relaxed`} variants={itemVariants}>
-                        I am Shehreyar Nawaz, a dedicated AI Engineer specializing in creating scalable, production-ready Machine Learning and Deep Learning models. My journey began with a focus on core algorithms and rapidly evolved to integrate the power of data science with practical application.
+                        I am Alina Khan, a future-focused Software Engineer specializing in Quality Assurance, Frontend Development, and intuitive design. My expertise lies in delivering functional, highly tested, and visually engaging digital solutions with precision and adaptability.
                     </motion.p>
 
                     {/* Journey and Approach (Detailed Content) */}
                     <motion.p className={`text-lg ${TEXT_MUTED} leading-relaxed`} variants={itemVariants}>
-                        Beyond the backend, I leverage modern frontend frameworks like React to build intuitive, high-performance user experiences that effectively visualize complex data and model outputs. My approach is data-driven, prioritizing ethical AI practices and robust MLOps to ensure reliability and maintainability across all deployed systems.
+                        I am proficient in modern SQA practices, including manual and automated testing (Selenium, JIRA, Postman), while also possessing the creative skills to build high-quality user interfaces using HTML, CSS, JavaScript, and Figma. My commitment to detail and robust testing ensures maintainability and reliability across the software lifecycle.
                     </motion.p>
                     
                     {/* Call to Action */}
                     <motion.p className="text-xl font-semibold pt-4 text-white" variants={itemVariants}>
-                        Let's build the future, one intelligent solution at a time.
+                        Let's build a flawless digital experience, one tested release at a time.
                     </motion.p>
                     
-                    {/* --- LARGE VISUAL ELEMENT MOVED HERE (Under Call to Action) --- */}
+                    {/* --- LARGE VISUAL ELEMENT --- */}
                     <motion.div
                         initial={{ opacity: 0, y: 50 }} 
                         whileInView={{ opacity: 1, y: 0 }}
@@ -96,12 +96,11 @@ export default function AboutSection() {
                     >
                         <img 
                             src={LARGE_VISUAL_IMAGE_URL} 
-                            alt="Futuristic AI Concept Visual" 
+                            alt="Software Development and Quality Assurance Visual" 
                             className="w-full h-auto object-cover max-h-96" 
-                            onError={(e) => { e.target.onerror = null; e.target.src = "https://placehold.co/800x384/1E293B/94A3B8?text=Future+Vision+Placeholder"; }}
+                            onError={(e) => { e.target.onerror = null; e.target.src = "https://images.unsplash.com/photo-1763568258535-fa1066506571?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3DD"; }}
                         />
                     </motion.div>
-                    {/* --- END MOVE --- */}
 
                 </motion.div>
                 
@@ -143,7 +142,7 @@ export default function AboutSection() {
                 </div>
             </div>
             
-            {/* === Experience Section (Bottom) === */}
+            {/* === Professional Experience Section (Bottom) - UPDATED ROLES === */}
             <motion.h3 
                 initial={{ opacity: 0, y: -20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -161,26 +160,26 @@ export default function AboutSection() {
                 variants={containerVariants}
                 viewport={{ once: true, amount: 0.5 }}
             >
-                {/* Experience 1 */}
+                {/* Experience 1: SQA Internship */}
                 <motion.div 
                     className={`p-6 rounded-xl shadow-2xl ${BG_SECONDARY} border border-gray-700 hover:border-cyan-600 transition duration-300`}
                     variants={itemVariants}
                 >
-                    <h4 className="text-xl font-semibold text-white">AI / ML Intern</h4>
-                    <p className={`text-lg ${ACCENT_CYAN}`}>Rayonix Solutions</p>
-                    <p className={`text-sm ${TEXT_MUTED} mb-3`}>July 2025 - September 2025</p>
-                    <p className={TEXT_MUTED}>Worked on ML model development, data handling, and real-world AI solutions, focusing on efficient model scaling.</p>
+                    <h4 className="text-xl font-semibold text-white">SQA - Internship</h4>
+                    <p className={`text-lg ${ACCENT_CYAN}`}>Brown Tech Int</p>
+                    <p className={`text-sm ${TEXT_MUTED} mb-3`}>Feb 2025 - Current</p>
+                    <p className={TEXT_MUTED}>Performed manual and automated testing using tools such as Selenium and JIRA to identify, track, and report software defects. Collaborated with the development team to validate fixes and enhance test coverage, ensuring software met high quality standards.</p>
                 </motion.div>
 
-                {/* Experience 2 */}
+                {/* Experience 2: Combined QA and Frontend Internship */}
                 <motion.div 
                     className={`p-6 rounded-xl shadow-2xl ${BG_SECONDARY} border border-gray-700 hover:border-teal-600 transition duration-300`}
                     variants={itemVariants}
                 >
-                    <h4 className="text-xl font-semibold text-white">AI / ML Intern</h4>
-                    <p className={`text-lg text-teal-400`}>High Tech Software House & Training Center</p>
-                    <p className={`text-sm ${TEXT_MUTED} mb-3`}>July 2025 - September 2025</p>
-                    <p className={TEXT_MUTED}>Trained AI models, cleaned complex datasets, collaborated with cross-functional teams, and contributed to PSEB-recognized projects.</p>
+                    <h4 className="text-xl font-semibold text-white">Front End Developer & QA Intern</h4>
+                    <p className={`text-lg text-teal-400`}>Transcure</p>
+                    <p className={`text-sm ${TEXT_MUTED} mb-3`}>Feb 2024 - Jan 2025</p>
+                    <p className={TEXT_MUTED}>Assisted in developing and maintaining responsive websites using HTML, CSS, and JavaScript, while also conducting extensive manual testing of digital content. Applied QA best practices and collaborated closely with designers and developers.</p>
                 </motion.div>
             </motion.div>
         </section>
